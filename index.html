@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval' 'sha256-HN5MzvoLbxZe842yOr0g3Bua2KFB7e1bYxl/iy0S+RE='; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="color-scheme" content="dark">
+<title>actlog — 액추에이터 로그 진단</title>
+<link data-trunk rel="css" href="style.css">
+<link data-trunk rel="rust" href="crates/al_web/Cargo.toml" data-wasm-opt="0">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>actlog</b> <span id="sub">액추에이터 로그 진단</span></div>
+  <div id="verdict"></div>
+  <button id="langbtn" data-act="lang">EN</button>
+</header>
+<main>
+  <section id="grid" aria-label="joints"></section>
+  <section class="tl">
+    <div id="hud"></div>
+    <canvas id="cv" aria-label="timeline"></canvas>
+    <div id="hint"></div>
+  </section>
+  <aside id="panel" class="panel">
+    <div id="grip" aria-hidden="true"></div>
+    <nav id="tabs"></nav>
+    <div id="pane"></div>
+  </aside>
+</main>
+<footer id="foot">규칙 기반 로그 점검 도우미예요. 임계값은 출발점이니 실제 액추에이터 사양에 맞게 바꾸세요.</footer>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+<noscript>actlog needs JavaScript and WebAssembly.</noscript>
+</body>
+</html>
